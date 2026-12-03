@@ -1,0 +1,106 @@
+{
+  "id": "delivery",
+  "title": "Change delivery date",
+  "revision": 1,
+  "operation": "delivery.reschedule",
+  "enabled": true,
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "date"
+    ],
+    "properties": {
+      "date": {
+        "type": "string",
+        "title": "New delivery date",
+        "enum": [
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-15"
+        ]
+      }
+    }
+  },
+  "policy": {
+    "maxDelayDays": 7,
+    "allowedOrderState": "scheduled"
+  },
+  "authorization": {
+    "principal": "authenticated-account",
+    "recordOwnership": "backend",
+    "publicStart": true
+  },
+  "transport": {
+    "prepare": {
+      "method": "POST",
+      "path": "/api/services/delivery/prepare",
+      "body": {
+        "requestId": "string",
+        "inputs": "inputs schema"
+      }
+    },
+    "commit": {
+      "method": "POST",
+      "path": "/api/services/delivery/commit",
+      "confirmation": "required",
+      "idempotencyKey": "task-id",
+      "reviewToken": "required",
+      "body": {
+        "taskId": "string",
+        "reviewToken": "string",
+        "confirm": true
+      }
+    },
+    "receipt": {
+      "method": "GET",
+      "path": "/api/services/delivery/receipts/{receiptId}"
+    }
+  },
+  "presentation": {
+    "fields": [
+      {
+        "key": "date",
+        "label": "New delivery date",
+        "kind": "select",
+        "choices": [
+          {
+            "value": "2026-12-09",
+            "label": "Wed 9 Dec"
+          },
+          {
+            "value": "2026-12-10",
+            "label": "Thu 10 Dec"
+          },
+          {
+            "value": "2026-12-11",
+            "label": "Fri 11 Dec"
+          },
+          {
+            "value": "2026-12-15",
+            "label": "Tue 15 Dec"
+          }
+        ],
+        "prompt": "Which day works for you?"
+      }
+    ],
+    "entryPoints": [
+      "inline",
+      "widget",
+      "full",
+      "social-link"
+    ],
+    "channelIds": [
+      "shop",
+      "social-help",
+      "trade-portal"
+    ],
+    "modes": [
+      "form",
+      "guided"
+    ]
+  },
+  "simulation": true,
+  "apiExample": "Local sample adapter; no production authentication or external backend."
+}

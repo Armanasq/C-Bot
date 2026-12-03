@@ -1,0 +1,110 @@
+{
+  "id": "pickup",
+  "title": "Reserve store pickup",
+  "revision": 1,
+  "operation": "pickup.reserve",
+  "enabled": true,
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "product",
+      "quantity"
+    ],
+    "properties": {
+      "product": {
+        "type": "string",
+        "title": "Product",
+        "enum": [
+          "SKU-104",
+          "SKU-208"
+        ]
+      },
+      "quantity": {
+        "type": "integer",
+        "title": "Quantity",
+        "minimum": 1,
+        "maximum": 3
+      }
+    }
+  },
+  "policy": {
+    "maxQuantity": 3,
+    "checkInventory": true
+  },
+  "authorization": {
+    "principal": "authenticated-account",
+    "recordOwnership": "backend",
+    "publicStart": true
+  },
+  "transport": {
+    "prepare": {
+      "method": "POST",
+      "path": "/api/services/pickup/prepare",
+      "body": {
+        "requestId": "string",
+        "inputs": "inputs schema"
+      }
+    },
+    "commit": {
+      "method": "POST",
+      "path": "/api/services/pickup/commit",
+      "confirmation": "required",
+      "idempotencyKey": "task-id",
+      "reviewToken": "required",
+      "body": {
+        "taskId": "string",
+        "reviewToken": "string",
+        "confirm": true
+      }
+    },
+    "receipt": {
+      "method": "GET",
+      "path": "/api/services/pickup/receipts/{receiptId}"
+    }
+  },
+  "presentation": {
+    "fields": [
+      {
+        "key": "product",
+        "label": "Product",
+        "kind": "select",
+        "choices": [
+          {
+            "value": "SKU-104",
+            "label": "A5 linen notebook"
+          },
+          {
+            "value": "SKU-208",
+            "label": "Brass pen"
+          }
+        ],
+        "prompt": "What would you like to collect?"
+      },
+      {
+        "key": "quantity",
+        "label": "Quantity",
+        "kind": "integer",
+        "min": 1,
+        "max": 3,
+        "prompt": "How many would you like to reserve?"
+      }
+    ],
+    "entryPoints": [
+      "inline",
+      "widget",
+      "full",
+      "social-link"
+    ],
+    "channelIds": [
+      "shop",
+      "social-help"
+    ],
+    "modes": [
+      "form",
+      "guided"
+    ]
+  },
+  "simulation": true,
+  "apiExample": "Local sample adapter; no production authentication or external backend."
+}
