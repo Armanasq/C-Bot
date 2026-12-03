@@ -4,7 +4,26 @@
 
 C-Bot is a proposed multi-tenant customer intelligence and engagement platform connecting organizational knowledge, live business data, customer-facing assistants, social media, CRM and business actions.
 
-Private product design repository. This repository contains design decisions, research, requirements and verification plans; it is not a deployed service or live integration.
+Public product design repository containing design decisions, research, requirements, verification plans and static interactive prototypes. It is not a production service or live integration.
+
+## Core product workflow
+
+C-Bot is a platform for organizations to build, configure, test and publish their own AI assistants and agents. It is not a single chatbot or primarily an engineering operations dashboard.
+
+1. Connect organizational knowledge and live data (websites, CMS, documents, databases and APIs).
+2. Create and configure an assistant: purpose, behavior, knowledge, access and allowed actions.
+3. Test the customer experience and verify permissions.
+4. Publish to the appropriate web, portal, messaging or social channels.
+5. Manage conversations, quality, usage and operational incidents.
+
+The primary interface should prioritize assistant creation and deployment. Knowledge governance, release verification, auditing and incident review are supporting capabilities, progressively disclosed according to role and task.
+
+## Interactive prototypes
+
+- [v0.3 — Control Desk](https://armanasq.github.io/C-Bot/)
+- [v0.4 — Review workspace](https://armanasq.github.io/C-Bot/v4/)
+
+Both are simulated prototypes, not production services. v0.4 explores an engineering and operator review workflow; it does not yet implement the revised assistant-first product experience. The next design iteration should address this gap.
 
 ## Product handbook
 
